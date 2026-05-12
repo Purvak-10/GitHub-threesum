@@ -11,8 +11,8 @@ def three_number_sum(array, target):
             
             if current_sum == target:
                 triplets.append([array[i], array[left], array[right]])
-                # BUG: The pointers 'left' and 'right' are not updated after a match.
-                # This results in an infinite loop when a valid triplet is found.
+                left += 1
+                right -= 1
             elif current_sum < target:
                 left += 1
             elif current_sum > target:
